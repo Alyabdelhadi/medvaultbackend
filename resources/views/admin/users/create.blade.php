@@ -111,14 +111,14 @@
                 @endforeach
             </select>{!! $err('function_type') !!}
         </div>
-        <div>
+        <div id="mv-dob-row">
             <label for="dob_d">Date of birth <span class="req">*</span></label>
             <div class="mv-dob">
                 <input id="dob_d" name="dob_d" type="text" inputmode="numeric" maxlength="2" placeholder="DD" value="{{ old('dob_d') }}" autocomplete="off" aria-label="Day">
                 <input id="dob_m" name="dob_m" type="text" inputmode="numeric" maxlength="2" placeholder="MM" value="{{ old('dob_m') }}" autocomplete="off" aria-label="Month">
                 <input id="dob_y" name="dob_y" type="text" inputmode="numeric" maxlength="4" placeholder="YYYY" value="{{ old('dob_y') }}" autocomplete="off" aria-label="Year">
             </div>
-            <p class="hint">Type digits, it jumps ahead. "85" = 1985. Not needed for a guarantor.</p>{!! $err('dob') !!}
+            <p class="hint">Type digits, it jumps ahead. "85" = 1985.</p>{!! $err('dob') !!}
         </div>
         <div>
             <label>Gender</label>
@@ -246,6 +246,11 @@
         for (var i = 0; i < 8; i++) out += alphabet[bytes[i] % alphabet.length];
         return out;
     }
+
+    // A guarantor is a company: no date of birth.
+    var dobRow = $('mv-dob-row');
+    function syncDob() { dobRow.style.display = $('mv-type').value === 'G' ? 'none' : ''; }
+    $('mv-type').addEventListener('change', syncDob); syncDob();
 
     var lab = $('lab_id');
     function sync() {

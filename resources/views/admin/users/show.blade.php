@@ -36,7 +36,7 @@
     <dl class="details">
         @foreach ([
             'Username' => $user->username,
-            'Date of birth' => $user->dob ? \Illuminate\Support\Carbon::parse($user->dob)->format('M j, Y') : null,
+            'Date of birth' => $user->dob && $user->functionType() !== 'G' ? \Illuminate\Support\Carbon::parse($user->dob)->format('M j, Y') : null,
             'Gender' => $user->gender ? ucfirst($user->gender) : null,
             'Blood type' => $user->blood_type,
             'Registered' => $user->created_at?->format('M j, Y'),

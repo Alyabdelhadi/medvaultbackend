@@ -337,6 +337,11 @@ class UsersAdminTest extends AdminTestCase
         $this->post('/admin/guarantors', $this->newPatient(['function_type' => 'G', 'mobile_number' => '70111004', 'dob' => '']))
             ->assertSessionHasNoErrors();
 
+        // A guarantor never stores one, even if the hidden field was posted.
+        $this->post('/admin/guarantors', $this->newPatient(['function_type' => 'G', 'mobile_number' => '70111005', 'dob' => '1990-01-01']))
+            ->assertSessionHasNoErrors();
+        $this->assertNull(User::where('mobile_e164', '96170111005')->value('dob'));
+
         // An edit cannot clear it either.
         $this->post('/admin/patients', $this->newPatient())->assertOk();
         $rana = User::where('username', 'ranahaddad')->firstOrFail();

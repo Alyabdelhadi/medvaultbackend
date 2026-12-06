@@ -68,7 +68,7 @@
         <input id="email" name="email" type="email" value="{{ $val('email') }}">
         <p class="hint">Optional: accounts are identified by mobile number.</p>{!! $err('email') !!}
     </div>
-    <div>
+    <div id="mv-dob-row">
         <label for="dob">Date of birth *</label>
         <input id="dob" name="dob" type="date" value="{{ $val('dob') }}">{!! $err('dob') !!}
     </div>
@@ -105,8 +105,12 @@
 <script>
 (function () {
     var type = document.getElementById('mv-type'), row = document.getElementById('mv-lab-row');
-    if (!row) return;
-    function sync() { row.style.display = type.value === 'P' ? 'none' : ''; }
+    var dob = document.getElementById('mv-dob-row');
+    function sync() {
+        // A guarantor is a company: no date of birth.
+        dob.style.display = type.value === 'G' ? 'none' : '';
+        if (row) row.style.display = type.value === 'P' ? 'none' : '';
+    }
     type.addEventListener('change', sync); sync();
 })();
 </script>

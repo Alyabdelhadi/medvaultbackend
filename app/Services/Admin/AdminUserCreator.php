@@ -214,10 +214,13 @@ final class AdminUserCreator
             }
         }
 
-        // Labs and reports need it for every person; a guarantor is a company.
-        if ($f['dob'] === '' && $type !== 'G') {
+        // Labs and reports need it for every person; a guarantor is a company
+        // and has none, so whatever was posted (or stored) is dropped.
+        if ($type === 'G') {
+            $f['dob'] = '';
+        } elseif ($f['dob'] === '') {
             $errors['dob'] = 'Date of birth is required.';
-        } elseif ($f['dob'] !== '') {
+        } else {
             $parsed = DateTimeImmutable::createFromFormat('!Y-m-d', $f['dob']);
             if (! $parsed || $parsed->format('Y-m-d') !== $f['dob']) {
                 $errors['dob'] = 'Date of birth must be in YYYY-MM-DD format.';
